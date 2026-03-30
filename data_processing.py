@@ -1,21 +1,26 @@
-# UC1 – Create and Explore NumPy Arrays
+# UC2 – Perform NumPy Mathematical Operations
 
 import numpy as np
 
 
-def create_and_explore_arrays():
-    arr_1d = np.array([1, 2, 3, 4, 5])
-    arr_2d = np.array([[1, 2, 3], [4, 5, 6]])
+def numpy_math_operations():
+    arr = np.array([10, 20, 30, 40, 50])
 
-    print("1D Array:", arr_1d)
-    print("2D Array:\n", arr_2d)
+    print("Array:", arr)
 
-    print("\n1D Properties:", arr_1d.shape, arr_1d.size, arr_1d.ndim, arr_1d.dtype)
-    print("2D Properties:", arr_2d.shape, arr_2d.size, arr_2d.ndim, arr_2d.dtype)
+    # Arithmetic operations
+    print("\nAddition:", arr + 5)
+    print("Subtraction:", arr - 5)
+    print("Multiplication:", arr * 2)
+    print("Division:", arr / 2)
 
-    print("\nReshaped:\n", arr_1d.reshape(5, 1))
-    print("Flattened:", arr_2d.flatten())
+    # Mathematical operations
+    print("\nSum:", np.sum(arr))
+    print("Mean:", np.mean(arr))
+    print("Standard Deviation:", np.std(arr))
+    print("Min:", np.min(arr))
+    print("Max:", np.max(arr))
 
 
 if __name__ == "__main__":
-    create_and_explore_arrays()
+    numpy_math_operations()
