@@ -1,31 +1,34 @@
-# UC8 – Modify and Perform Arithmetic Operations
+# UC9 – Handle Missing and Duplicate Data
 
 import pandas as pd
+import numpy as np
 
 
-def dataframe_modify_arithmetic():
-    # Sample DataFrame
+def handle_missing_duplicates():
+    # Sample DataFrame with missing and duplicate values
     data = {
-        "Name": ["Alice", "Bob", "Charlie"],
-        "Salary": [50000, 60000, 70000],
-        "Bonus": [5000, 6000, 7000]
+        "Name": ["Alice", "Bob", "Charlie", "Bob", None],
+        "Age": [25, 30, np.nan, 30, 28],
+        "Salary": [50000, 60000, 70000, 60000, None]
     }
 
     df = pd.DataFrame(data)
 
     print("Original DataFrame:\n", df)
 
-    # Modify existing column (increase salary by 10%)
-    df["Salary"] = df["Salary"] * 1.10
+    # Detect missing values
+    print("\nMissing Values:\n", df.isnull())
 
-    # Add new column (Total Compensation)
-    df["Total"] = df["Salary"] + df["Bonus"]
+    # Fill missing values
+    df["Age"].fillna(df["Age"].mean(), inplace=True)
+    df["Salary"].fillna(df["Salary"].median(), inplace=True)
+    df["Name"].fillna("Unknown", inplace=True)
 
-    # Arithmetic operation (tax deduction 10%)
-    df["After_Tax"] = df["Total"] * 0.90
+    # Remove duplicate rows
+    df = df.drop_duplicates()
 
-    print("\nModified DataFrame:\n", df)
+    print("\nCleaned DataFrame:\n", df)
 
 
 if __name__ == "__main__":
-    dataframe_modify_arithmetic()
+    handle_missing_duplicates()
