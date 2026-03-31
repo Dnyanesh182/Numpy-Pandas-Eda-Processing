@@ -1,34 +1,33 @@
-# UC9 – Handle Missing and Duplicate Data
+# UC10 – Perform Data Analysis and EDA
 
 import pandas as pd
-import numpy as np
 
 
-def handle_missing_duplicates():
-    # Sample DataFrame with missing and duplicate values
-    data = {
-        "Name": ["Alice", "Bob", "Charlie", "Bob", None],
-        "Age": [25, 30, np.nan, 30, 28],
-        "Salary": [50000, 60000, 70000, 60000, None]
-    }
+def perform_eda():
+    # Load dataset
+    df = pd.read_csv("data.csv")
 
-    df = pd.DataFrame(data)
+    print("Dataset:\n", df)
 
-    print("Original DataFrame:\n", df)
+    # Statistical summary
+    print("\nStatistical Summary:\n", df.describe())
 
-    # Detect missing values
-    print("\nMissing Values:\n", df.isnull())
+    # Mean, Median
+    print("\nMean:\n", df.mean(numeric_only=True))
+    print("\nMedian:\n", df.median(numeric_only=True))
 
-    # Fill missing values
-    df["Age"].fillna(df["Age"].mean(), inplace=True)
-    df["Salary"].fillna(df["Salary"].median(), inplace=True)
-    df["Name"].fillna("Unknown", inplace=True)
+    # GroupBy operation
+    if "Department" in df.columns:
+        group_data = df.groupby("Department")["Salary"].mean()
+        print("\nAverage Salary by Department:\n", group_data)
 
-    # Remove duplicate rows
-    df = df.drop_duplicates()
+    # Value counts (categorical analysis)
+    if "Department" in df.columns:
+        print("\nDepartment Counts:\n", df["Department"].value_counts())
 
-    print("\nCleaned DataFrame:\n", df)
+    # Correlation
+    print("\nCorrelation Matrix:\n", df.corr(numeric_only=True))
 
 
 if __name__ == "__main__":
-    handle_missing_duplicates()
+    perform_eda()
