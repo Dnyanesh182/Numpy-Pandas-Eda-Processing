@@ -1,32 +1,20 @@
-# UC5 – Create Pandas Series and DataFrames
+# UC6 – Read Data from CSV File
 
 import pandas as pd
-import numpy as np
 
 
-def create_series_dataframes():
-    # Series from list
-    series_list = pd.Series([10, 20, 30, 40])
-    print("Series from List:\n", series_list)
+def read_csv_file():
+    # Read CSV file
+    df = pd.read_csv("data.csv")
 
-    # Series from NumPy array
-    np_array = np.array([1, 2, 3, 4])
-    series_np = pd.Series(np_array)
-    print("\nSeries from NumPy Array:\n", series_np)
+    # Display data
+    print("Dataset:\n", df)
 
-    # DataFrame from dictionary
-    data_dict = {
-        "Name": ["Alice", "Bob", "Charlie"],
-        "Age": [25, 30, 35]
-    }
-    df_dict = pd.DataFrame(data_dict)
-    print("\nDataFrame from Dictionary:\n", df_dict)
-
-    # DataFrame from list of lists
-    data_list = [["John", 28], ["Emma", 24], ["Liam", 32]]
-    df_list = pd.DataFrame(data_list, columns=["Name", "Age"])
-    print("\nDataFrame from List:\n", df_list)
+    # Basic info
+    print("\nFirst 5 Rows:\n", df.head())
+    print("\nShape:", df.shape)
+    print("\nColumns:", df.columns)
 
 
 if __name__ == "__main__":
-    create_series_dataframes()
+    read_csv_file()
