@@ -1,25 +1,32 @@
-# UC4 – Reshape and Split NumPy Arrays
+# UC5 – Create Pandas Series and DataFrames
 
+import pandas as pd
 import numpy as np
 
 
-def numpy_reshape_split():
-    arr = np.array([1, 2, 3, 4, 5, 6])
+def create_series_dataframes():
+    # Series from list
+    series_list = pd.Series([10, 20, 30, 40])
+    print("Series from List:\n", series_list)
 
-    print("Original Array:", arr)
+    # Series from NumPy array
+    np_array = np.array([1, 2, 3, 4])
+    series_np = pd.Series(np_array)
+    print("\nSeries from NumPy Array:\n", series_np)
 
-    # Reshape
-    reshaped = arr.reshape(2, 3)
-    print("\nReshaped Array (2x3):\n", reshaped)
+    # DataFrame from dictionary
+    data_dict = {
+        "Name": ["Alice", "Bob", "Charlie"],
+        "Age": [25, 30, 35]
+    }
+    df_dict = pd.DataFrame(data_dict)
+    print("\nDataFrame from Dictionary:\n", df_dict)
 
-    # Split into equal parts
-    split_arrays = np.split(arr, 3)
-    print("\nSplit into 3 equal parts:", split_arrays)
-
-    # Unequal split using array_split
-    unequal_split = np.array_split(arr, 4)
-    print("\nUnequal Split into 4 parts:", unequal_split)
+    # DataFrame from list of lists
+    data_list = [["John", 28], ["Emma", 24], ["Liam", 32]]
+    df_list = pd.DataFrame(data_list, columns=["Name", "Age"])
+    print("\nDataFrame from List:\n", df_list)
 
 
 if __name__ == "__main__":
-    numpy_reshape_split()
+    create_series_dataframes()
